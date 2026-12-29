@@ -171,7 +171,9 @@ export function usePosDataSync({
   // ── Visibility: menü WS kapalıysa katalog yenile ─────────────────────────────
 
   const menuCatalogWsOpenRef = useRef(menuCatalogWsOpen)
-  menuCatalogWsOpenRef.current = menuCatalogWsOpen
+  useEffect(() => {
+    menuCatalogWsOpenRef.current = menuCatalogWsOpen
+  }, [menuCatalogWsOpen])
   const visibilityDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => {
     const runIfNeeded = () => {

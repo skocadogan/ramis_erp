@@ -1,4 +1,5 @@
 import api, { skipInterceptorToast } from "@/lib/api"
+import type { AxiosResponse } from "axios"
 import { ProductionPlanForm, ProductDayAvailabilityForm, ProductionDaySettings } from "../types"
 import type { ProductionPlan, ProductDayAvailability } from "../types"
 
@@ -111,7 +112,7 @@ export const productionPlanningApi = {
     page_size?: number
   }) => api.get("/production-planning/availability/", { params }),
 
-  createAvailability: (data: ProductDayAvailabilityForm | ProductDayAvailabilityForm[]) => {
+  createAvailability: (data: ProductDayAvailabilityForm | ProductDayAvailabilityForm[]): Promise<AxiosResponse> => {
     if (Array.isArray(data)) {
       return api.post("/production-planning/availability/bulk-create/", data, { ...skipInterceptorToast })
     }

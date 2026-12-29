@@ -54,6 +54,9 @@
 
 Tip: `skipApiToast` yalnızca Axios config'indedir; HTTP header olarak **gönderilmez**.
 
+### Axios 1.23 tip notu (2026-12-29)
+Axios 1.23 ile `AxiosResponse`, istek verisinin tipini de taşıyan ek bir generic kazandı (`config.data`). Girdi tipine göre dallanan servis fonksiyonları (ör. `production-planning/services/api.ts` → `createAvailability`: tekil form / dizi) farklı `AxiosResponse` tiplerinden **union** döndürür; TanStack `useMutation` bu union'ı tek tipe indiremeyip derleme hatası verir. Çözüm: fonksiyona açık `Promise<AxiosResponse>` dönüş tipi verin (iki dal da ortak tipe atanabilir).
+
 ### Response Interceptor — Başarı
 - `message` / `detail` string ise ve politika + `skipApiToast` uygunsa → `toast.success`
 

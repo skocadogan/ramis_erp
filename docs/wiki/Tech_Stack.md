@@ -33,25 +33,24 @@
 
 | Teknoloji | Versiyon | Kullanım |
 |-----------|----------|----------|
-| TypeScript | 5.x | Ana dil |
-| Next.js | 16.2 | React framework (App Router) |
-| React | 19.2 | UI kütüphanesi |
+| TypeScript | 5.9 | Ana dil (TS 7 native derleyici: ekosistem desteği bekleniyor, peer aralıkları `<6.1.0`) |
+| Next.js | 16.5 | React framework (App Router) |
+| React | 19.3 | UI kütüphanesi |
 | TailwindCSS | 4.x | Stil sistemi |
 | Zustand | 5.x | State yönetimi |
 | TanStack React Query | 5.x | Sunucu state / veri çekme |
-| Axios | - | HTTP istemci |
-| Shadcn/ui + Radix UI | - | UI bileşen kütüphanesi |
-| Lucide React | - | İkon seti |
+| Axios | 1.23 | HTTP istemci — bkz. [[API_Client]] |
+| Shadcn/ui + Base UI | - | UI bileşen kütüphanesi (`@base-ui/react`; Radix'ten göç edildi) |
+| Lucide React | 1.x | İkon seti |
 | Recharts | 3.x | Grafik / chart |
-| Sonner | - | Toast bildirimleri |
+| Sonner | 2.x | Toast bildirimleri |
 | Serwist | 9.x | PWA / Service Worker |
 | Zod | 4.x | Şema doğrulama |
 | date-fns | 4.x | Tarih işleme |
 | dnd-kit | - | Sürükle-bırak |
-| TipTap | 3.x | Zengin metin editörü |
 | class-variance-authority | - | Bileşen varyant yönetimi |
 | fast-deep-equal | - | Derin eşitlik kontrolü |
-| React Intersection Observer | - | Lazy loading |
+| React Intersection Observer | 11.x | Lazy loading / infinite scroll sentinel (`useInView`) |
 
 ## Altyapı
 
@@ -67,7 +66,19 @@
 
 | Araç | Kullanım |
 |------|----------|
-| ESLint | Kod kalitesi (frontend) |
+| ESLint 9 | Kod kalitesi (frontend) — flat config (`eslint.config.mjs`), script: `eslint .` (`next lint` Next 16.5'te kaldırıldı) |
+| Vitest 5 | Frontend unit testleri (`npm run test:unit`, node ortamı) |
 | pytest | Backend testleri |
 | Turbopack | Next.js hızlı geliştirme modu |
 | React Compiler (babel-plugin) | Otomatik memoization |
+
+## Bağımlılık Güncelleme Notu (2026-12-29)
+
+Frontend paketleri son minor/patch sürümlerine güncellendi (Next 16.5.3, React 19.3.1, axios 1.23, TanStack Query 5.109, next-intl 4.17.5 vb.) ve iki major alındı: **vitest 5**, **react-intersection-observer 11**. Bilinçli bekletilen major'lar:
+
+| Paket | Mevcut | Hedef | Bekletme nedeni |
+|-------|--------|-------|-----------------|
+| ESLint | 9.39 | 10 | `eslint-config-next` içindeki `eslint-plugin-react` peer aralığı `^9.7`'de bitiyor |
+| TypeScript | 5.9 | 7 | TS 7 (Go/native) ekosistem desteği yok: `eslint-config-next` ve `typescript-eslint` peer `<6.1.0`; gerçekçi geçiş adımı TS 6.0 |
+
+Uyum düzeltmeleri: `overrides.postcss` → `$postcss` referansı; `usePosDataSync` ref güncellemesi `useEffect` içine taşındı (`react-hooks/refs`); `createAvailability` açık `Promise<AxiosResponse>` dönüş tipi aldı (axios 1.23 `AxiosResponse` generic değişikliği, bkz. [[API_Client]]).

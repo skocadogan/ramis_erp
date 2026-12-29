@@ -122,3 +122,11 @@ Yeni yardımcı fonksiyon `prefetchOnHover(queryClient, queryKey, queryFn, stale
 | Scroll trigger | 200px | **300px** (daha proaktif infinite scroll) |
 | Varsayılan rowHeight | `48` | **`44`** (daha kompakt) |
 | `estimateSize` fallback | `rowHeight ?? 48` | `rowHeight` (artık her zaman tanımlı) |
+
+## Tooling (2026-12-29 bağımlılık güncellemesi)
+
+- **Lint:** `npm run lint` → `eslint .` (flat config `eslint.config.mjs`). `next lint` komutu Next 16.5'te kaldırıldı.
+- **Unit test:** Vitest 5 (`npm run test:unit`); config minimal (`vitest.config.ts`: `@` alias + `node` ortamı).
+- **`react-hooks/refs` kuralı:** Render sırasında `ref.current = value` ataması artık hata. "Latest value" ref'leri `useEffect` içinde güncellenir (ör. `usePosDataSync.ts` → `menuCatalogWsOpenRef`); ref yalnızca event handler'larda okunduğu için davranış değişmez.
+- **Infinite scroll:** `react-intersection-observer` 11 (`useInView`, 5 bileşen) — API uyumlu, iç observer lifecycle'ı yeniden yazıldı.
+- Sürüm detayları ve bekletilen major'lar (ESLint 10, TS 7): [[Tech_Stack]].
